@@ -7,6 +7,7 @@
     <link rel="stylesheet" type="text/css" href="index.css" />
     <link rel="stylesheet" type="text/css" href="spinner.css" />
     <link rel="stylesheet" type="text/css" href="tictactoe.css" />
+    <link rel="stylesheet" type="text/css" href="snake.css" />
   </head>
   <body>
     <div class="header">
@@ -29,10 +30,21 @@
     <!-- Game Container (shown during loading) -->
     <div class="game-container" hidden id="game-container">
       <div class="game-header">
-        <span class="game-title">Tic-Tac-Toe</span>
+        <span class="game-title" id="game-title">Games</span>
         <button class="close-game-btn" id="close-game">×</button>
       </div>
-      <div id="tictactoe-board"></div>
+      <div class="game-selector">
+        <button class="game-selector-btn active" data-game="tictactoe">Tic-Tac-Toe</button>
+        <button class="game-selector-btn" data-game="snake">Snake</button>
+      </div>
+      <div id="tictactoe-board" class="game-board active"></div>
+      <div id="snake-board" class="game-board"></div>
+      <div class="snake-controls" id="snake-controls">
+        <button class="control-btn up" data-dir="up">↑</button>
+        <button class="control-btn left" data-dir="left">←</button>
+        <button class="control-btn right" data-dir="right">→</button>
+        <button class="control-btn down" data-dir="down">↓</button>
+      </div>
       <div class="game-status" id="game-status">Your turn!</div>
       <button class="new-game-btn" id="new-game">New Game</button>
     </div>

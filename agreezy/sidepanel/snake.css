@@ -1,0 +1,129 @@
+/* Snake Game Styles */
+
+#snake-board {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto var(--size-3);
+  padding: var(--size-2);
+}
+
+.snake-canvas {
+  border: 2px solid var(--surface-3);
+  border-radius: var(--radius-2);
+  display: block;
+}
+
+/* Game selector tabs */
+.game-selector {
+  display: flex;
+  gap: var(--size-1);
+  margin-bottom: var(--size-3);
+  border-bottom: 1px solid var(--surface-3);
+  padding-bottom: var(--size-2);
+}
+
+.game-selector-btn {
+  background: transparent;
+  border: none;
+  padding: var(--size-1) var(--size-2);
+  font-size: var(--font-size-0);
+  color: var(--text-2);
+  cursor: pointer;
+  border-radius: var(--radius-1);
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.game-selector-btn:hover {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.game-selector-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Mobile touch controls */
+.snake-controls {
+  display: none;
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 40px);
+  gap: var(--size-1);
+  justify-content: center;
+  margin-top: var(--size-2);
+}
+
+.snake-controls.visible {
+  display: grid;
+}
+
+.control-btn {
+  background: var(--surface-3);
+  border: 1px solid var(--surface-3);
+  border-radius: var(--radius-2);
+  font-size: var(--font-size-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.control-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn.up { grid-area: up; }
+.control-btn.down { grid-area: down; }
+.control-btn.left { grid-area: left; }
+.control-btn.right { grid-area: right; }
+
+/* Game boards container */
+.game-board {
+  display: none;
+}
+
+.game-board.active {
+  display: block;
+}
+
+/* Snake instructions */
+.snake-instructions {
+  text-align: center;
+  font-size: var(--font-size-0);
+  color: var(--text-2);
+  margin-top: var(--size-2);
+}
+
+/* Show touch controls on mobile/touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .snake-controls {
+    display: grid;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 300px) {
+  #snake-board {
+    padding: var(--size-1);
+  }
+
+  .snake-canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}

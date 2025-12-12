@@ -68,9 +68,12 @@ export const DOM_IDS = {
 
   // Game
   GAME_CONTAINER: 'game-container',
+  GAME_TITLE: 'game-title',
   CLOSE_GAME: 'close-game',
   NEW_GAME: 'new-game',
   TICTACTOE_BOARD: 'tictactoe-board',
+  SNAKE_BOARD: 'snake-board',
+  SNAKE_CONTROLS: 'snake-controls',
   GAME_STATUS: 'game-status'
 };
 
@@ -83,7 +86,10 @@ export const CSS_CLASSES = {
   PLAY_GAME_BTN: 'play-game-btn',
   STATIC_GAME_BTN: 'static-game-btn',
   QA_MESSAGE: 'qa-message',
-  SUGGESTED_QUESTION: 'suggested-question'
+  SUGGESTED_QUESTION: 'suggested-question',
+  GAME_SELECTOR_BTN: 'game-selector-btn',
+  GAME_BOARD: 'game-board',
+  CONTROL_BTN: 'control-btn'
 };
 
 // Routes
