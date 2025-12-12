@@ -2,6 +2,7 @@
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import TicTacToe from './tictactoe.js';
+import Snake from './snake.js';
 
 // Import feature modules
 import { summarizeContent } from '../lib/features/summarizer.js';
@@ -23,7 +24,11 @@ import { getFromStorage, setInSession } from '../lib/storage-helper.js';
 let pageContent = '';
 let currentKeyPoints = [];
 let suggestedQuestions = [];
-let game = null;
+let games = {
+  tictactoe: null,
+  snake: null
+};
+let currentGame = 'tictactoe';
 
 // ============================================================================
 // DOM ELEMENTS - Cached for performance
@@ -50,6 +55,9 @@ const qaMessages = document.querySelector(`#${DOM_IDS.QA_MESSAGES}`);
 const gameContainer = document.querySelector(`#${DOM_IDS.GAME_CONTAINER}`);
 const closeGameBtn = document.querySelector(`#${DOM_IDS.CLOSE_GAME}`);
 const newGameBtn = document.querySelector(`#${DOM_IDS.NEW_GAME}`);
+const snakeControls = document.querySelector(`#${DOM_IDS.SNAKE_CONTROLS}`);
+const gameSelectorBtns = document.querySelectorAll(`.${CSS_CLASSES.GAME_SELECTOR_BTN}`);
+const gameBoards = document.querySelectorAll(`.${CSS_CLASSES.GAME_BOARD}`);
 
 // ============================================================================
 // INITIALIZATION
@@ -187,7 +195,26 @@ function setupEventListeners() {
   }
   if (newGameBtn) {
     newGameBtn.addEventListener('click', () => {
+      const game = games[currentGame];
       if (game) game.reset();
+    });
+  }
+
+  // Game selector
+  gameSelectorBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchGame(btn.dataset.game));
+  });
+
+  // Snake touch controls
+  if (snakeControls) {
+    snakeControls.querySelectorAll(`.${CSS_CLASSES.CONTROL_BTN}`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const direction = btn.dataset.dir;
+        if (games.snake && direction) {
+          // Simulate keydown event for snake
+          games.snake.handleKeydown({ key: `Arrow${direction.charAt(0).toUpperCase() + direction.slice(1)}`, preventDefault: () => {} });
+        }
+      });
     });
   }
 
@@ -212,13 +239,59 @@ function setupEventListeners() {
 // ============================================================================
 
 /**
- * Initialize tic-tac-toe game
+ * Initialize games
  */
 function initGame() {
   if (!gameContainer) return;
 
-  game = new TicTacToe();
-  game.init(DOM_IDS.TICTACTOE_BOARD, DOM_IDS.GAME_STATUS);
+  // Initialize Tic-Tac-Toe
+  games.tictactoe = new TicTacToe();
+  games.tictactoe.init(DOM_IDS.TICTACTOE_BOARD, DOM_IDS.GAME_STATUS);
+
+  // Initialize Snake (but don't start it yet)
+  games.snake = new Snake();
+  games.snake.init(DOM_IDS.SNAKE_BOARD, DOM_IDS.GAME_STATUS);
+  // Stop snake game until it's selected
+  if (games.snake.gameLoop) {
+    clearInterval(games.snake.gameLoop);
+    games.snake.gameLoop = null;
+  }
+}
+
+/**
+ * Switch between games
+ * @param {string} gameName - Name of game to switch to
+ */
+function switchGame(gameName) {
+  if (currentGame === gameName) return;
+
+  // Stop current game if it's snake
+  if (currentGame === 'snake' && games.snake) {
+    games.snake.destroy();
+  }
+
+  currentGame = gameName;
+
+  // Update selector buttons
+  gameSelectorBtns.forEach(btn => {
+    btn.classList.toggle(CSS_CLASSES.ACTIVE, btn.dataset.game === gameName);
+  });
+
+  // Update game boards
+  gameBoards.forEach(board => {
+    board.classList.toggle(CSS_CLASSES.ACTIVE, board.id === `${gameName}-board`);
+  });
+
+  // Show/hide snake controls
+  if (snakeControls) {
+    snakeControls.classList.toggle('visible', gameName === 'snake');
+  }
+
+  // Reset and start the selected game
+  const game = games[gameName];
+  if (game) {
+    game.reset();
+  }
 }
 
 /**
@@ -228,6 +301,7 @@ function showGame() {
   if (!appState.shouldShowGame() || !gameContainer) return;
 
   gameContainer.hidden = false;
+  const game = games[currentGame];
   if (game) game.reset();
 }
 
@@ -237,6 +311,10 @@ function showGame() {
 function hideGame() {
   if (gameContainer) {
     gameContainer.hidden = true;
+  }
+  // Stop snake game when hidden
+  if (games.snake) {
+    games.snake.destroy();
   }
 }
 
